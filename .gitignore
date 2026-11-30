@@ -2,7 +2,7 @@ node_modules/
 client/node_modules/
 client/dist/
 dist/
-.env
+.env*
 data/khata.json
 .DS_Store
 *.log
