@@ -6,41 +6,16 @@ import {
   Mic,
   MicOff,
   Send,
-  Volume2,
   VolumeX,
   RotateCcw,
   Sparkles,
   Loader2,
-  HelpCircle,
 } from 'lucide-react';
 import { VoiceParseResponse, VoiceCorrectResponse } from '../types/khata';
 
 interface VoiceConsoleProps {
   onOpenSummary: () => void;
 }
-
-const TEST_CHIPS = [
-  {
-    label: 'Credit (Ramesh ₹430)',
-    phrase: 'Ramesh took 2 kg sugar and 1 liter oil on credit, 430 rupees total, due Friday',
-  },
-  {
-    label: 'Correction (₹340 not ₹430)',
-    phrase: 'No, 340 not 430',
-  },
-  {
-    label: 'Payment (Suresh ₹500)',
-    phrase: 'Suresh paid 500 cash',
-  },
-  {
-    label: "Daily Summary Query",
-    phrase: "What is today's summary?",
-  },
-  {
-    label: 'Hindi / Hinglish Credit',
-    phrase: 'Ramesh ne 2 packet doodh udhaar liya, 60 rupaye',
-  },
-];
 
 export const VoiceConsole: React.FC<VoiceConsoleProps> = ({ onOpenSummary }) => {
   const {
@@ -221,11 +196,6 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({ onOpenSummary }) => 
     }
   };
 
-  const handleChipClick = (phrase: string) => {
-    setInputVal(phrase);
-    handleProcessPhrase(phrase);
-  };
-
   return (
     <div className="bg-obsidian-card border border-obsidian-border rounded-2xl p-5 md:p-6 shadow-xl relative overflow-hidden">
       {/* Background neon ambient highlight */}
@@ -370,31 +340,6 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({ onOpenSummary }) => 
         </div>
       </div>
 
-      {/* Quick Test Chips */}
-      <div className="mt-5 pt-4 border-t border-obsidian-border/70">
-        <div className="flex items-center gap-2 mb-2 text-xs text-slate-400 font-medium">
-          <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
-          <span>One-Click Test Phrases (Evaluate NLP & Voice Intent):</span>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {TEST_CHIPS.map((chip, idx) => (
-            <button
-              key={idx}
-              onClick={() => handleChipClick(chip.phrase)}
-              disabled={isProcessing}
-              className="text-xs px-3 py-1.5 rounded-lg bg-obsidian-surface hover:bg-obsidian-hover border border-obsidian-border hover:border-neon-cyan/40 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 group active:scale-95"
-            >
-              <span className="text-neon-cyan text-[10px] group-hover:scale-110 transition-transform">
-                ▶
-              </span>
-              <span className="font-semibold text-slate-200">{chip.label}:</span>
-              <span className="text-slate-400 italic truncate max-w-[220px] sm:max-w-xs">
-                "{chip.phrase}"
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
     </div>
   );
 };

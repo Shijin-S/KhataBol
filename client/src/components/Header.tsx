@@ -1,11 +1,14 @@
 import React from 'react';
 import { useKhata } from '../context/KhataContext';
 import { SupportedLanguage } from '../types/khata';
-import { Mic, BarChart3, Plus, Sparkles, Cpu } from 'lucide-react';
+import { Mic, BarChart3, Plus, Sparkles, Cpu, BookOpen, HelpCircle } from 'lucide-react';
 
 interface HeaderProps {
   onOpenSummary: () => void;
   onOpenManualEntry: () => void;
+  onOpenTutorial: () => void;
+  onToggleHelp: () => void;
+  isHelpOpen: boolean;
 }
 
 const LANGUAGES: { code: SupportedLanguage; label: string; native: string }[] = [
@@ -15,7 +18,7 @@ const LANGUAGES: { code: SupportedLanguage; label: string; native: string }[] = 
   { code: 'ta', label: 'TA', native: 'தமிழ்' },
 ];
 
-export const Header: React.FC<HeaderProps> = ({ onOpenSummary, onOpenManualEntry }) => {
+export const Header: React.FC<HeaderProps> = ({ onOpenSummary, onOpenManualEntry, onOpenTutorial, onToggleHelp, isHelpOpen }) => {
   const { health, preferredLanguage, setPreferredLanguage } = useKhata();
 
   const isGemini = health?.mode === 'gemini';
@@ -53,6 +56,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSummary, onOpenManualEntry
               title="Daily Summary"
             >
               <BarChart3 className="w-4 h-4 text-neon-cyan" />
+            </button>
+            <button
+              onClick={onToggleHelp}
+              className={`p-2 rounded-lg border ${isHelpOpen ? 'border-neon-cyan/60 bg-neon-cyan/10 text-neon-cyan' : 'bg-obsidian-border border-obsidian-border text-slate-200 hover:bg-obsidian-hover'}`}
+              title="Help"
+            >
+              <HelpCircle className="w-4 h-4" />
             </button>
             <button
               onClick={onOpenManualEntry}
@@ -108,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSummary, onOpenManualEntry
             })}
           </div>
 
-          {/* Desktop Summary & Manual Entry Buttons */}
+          {/* Desktop Summary, Manual Entry, Tutorial, Help buttons */}
           <div className="hidden md:flex items-center gap-2.5">
             <button
               onClick={onOpenSummary}
@@ -116,6 +126,28 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSummary, onOpenManualEntry
             >
               <BarChart3 className="w-4 h-4 text-neon-cyan" />
               <span>Daily Summary</span>
+            </button>
+
+            <button
+              onClick={onOpenTutorial}
+              className="px-3.5 py-1.5 rounded-lg border border-obsidian-border bg-obsidian-card hover:bg-obsidian-hover text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm"
+              title="Step-by-step tutorial"
+            >
+              <BookOpen className="w-4 h-4 text-purple-400" />
+              <span>Tutorial</span>
+            </button>
+
+            <button
+              onClick={onToggleHelp}
+              className={`px-3.5 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm ${
+                isHelpOpen
+                  ? 'border-neon-cyan/60 bg-neon-cyan/10 text-neon-cyan'
+                  : 'border-obsidian-border bg-obsidian-card hover:bg-obsidian-hover text-slate-200'
+              }`}
+              title="Quick reference guide"
+            >
+              <HelpCircle className={`w-4 h-4 ${isHelpOpen ? 'text-neon-cyan' : 'text-slate-400'}`} />
+              <span>Help</span>
             </button>
 
             <button
