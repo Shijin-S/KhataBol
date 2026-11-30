@@ -21,9 +21,9 @@
 
 ---
 
-## 2. Completed Milestones (Phases 1 & 2 — Commit `bc00b9d`)
+## 2. Completed Milestones (Phases 1, 2, 3 & 4 — Commits `bc00b9d`, `2ae10da`)
 
-The entire backend and data persistence tier is fully implemented, tested, and passing.
+The entire backend, persistence tier, and full React + Vite + Tailwind Obsidian frontend are completely implemented, verified, built, and passing.
 
 ### Implemented File Matrix
 - `package.json` — Root manifest with `"type": "module"`, `@google/genai` (v3.6.1), `express`, `cors`, `dotenv`, `nodemon`.
@@ -43,8 +43,26 @@ The entire backend and data persistence tier is fully implemented, tested, and p
 - `src/routes/ledger.routes.js` — `GET /api/ledger`, `POST /api/ledger`, `POST /api/ledger/reset`
 - `src/routes/summary.routes.js` — `GET /api/summary`
 - `src/routes/reminder.routes.js` — `GET /api/reminder/:id`
-- `src/server.js` — Express HTTP server on port 3000 with static asset hosting and SPA routing.
+- `src/server.js` — Express HTTP server on port 3000 with static asset hosting (`client/dist`) and SPA routing.
 - `tests/test-backend.js` — Comprehensive automated backend test suite.
+
+#### Frontend Matrix (`client/`)
+- `client/package.json` — React 18, Vite 6, Tailwind CSS v3, lucide-react, clsx, tailwind-merge.
+- `client/vite.config.ts` — Vite config with dev proxy to `:3000` and build output into `dist/`.
+- `client/tailwind.config.js` — Deep obsidian palette (`#0c1515`, `#122020`, `#1a3030`, `#00edfe`).
+- `client/src/types/khata.ts` — Complete TypeScript contracts for all API routes and data schemas.
+- `client/src/utils/formatters.ts` — INR currency formatter (`₹`), DD/MM/YYYY date formatting, phone normalization.
+- `client/src/context/KhataContext.tsx` — Central state for customers, health banner, active entry, and language.
+- `client/src/hooks/useSpeechRecognition.ts` — Browser Web Speech API (`SpeechRecognition`/`webkitSpeechRecognition`) with regional languages (`en-IN`, `hi-IN`, `ml-IN`, `ta-IN`) and typing/dictation fallback.
+- `client/src/hooks/useTextToSpeech.ts` — `window.speechSynthesis` audio readback hook with stop/replay controls.
+- `client/src/components/Header.tsx` — KhataBol brand, live engine status banner, language switcher, Daily Summary trigger.
+- `client/src/components/VoiceConsole.tsx` — Large pulsing neon cyan mic button, live dictation box, quick test chips, automated commit on `LOG_CREDIT`/`LOG_PAYMENT`, TTS readback, voice correction handler.
+- `client/src/components/CorrectionBanner.tsx` — Real-time visual diff banner (`₹430` strikethrough → `₹340` highlighted).
+- `client/src/components/LedgerTable.tsx` — Searchable customer accounts, overdue indicators, balance badges, history drawer, and Send Reminder button.
+- `client/src/components/SummaryModal.tsx` — Daily metrics card with "Read Summary Aloud" multi-lingual audio briefing.
+- `client/src/components/ReminderModal.tsx` — WhatsApp recovery message preview with EN/HI/TA/ML switcher, copy button, and direct `wa.me` launcher.
+- `client/src/components/ManualEntryModal.tsx` — Keyboard transaction entry modal.
+- `client/dist/` — Production-compiled Vite distribution (`index.html`, `index.js`, `index.css`).
 
 ---
 
