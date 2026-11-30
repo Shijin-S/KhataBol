@@ -1,0 +1,11 @@
+node_modules
+client/node_modules
+client/dist
+dist
+.env
+data/khata.json
+.git
+.gitignore
+*.log
+.DS_Store
+tests

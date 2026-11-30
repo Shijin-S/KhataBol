@@ -263,36 +263,28 @@ The entire backend, persistence tier, and full React + Vite + Tailwind Obsidian 
 
 ---
 
-## 3. Remaining Work (To Be Built Next)
+## 3. Completed Milestones (Phases 3, 4 & 5)
 
-### Phase 3: React + Vite + Tailwind Obsidian Frontend (`client/`)
-- **Theme Palette:**
-  - Background: `#0c1515` (deep obsidian)
-  - Card/Panel: `#122020` with `#1a3030` border
-  - Accents: `#00edfe` (neon cyan), `#00b8c4` (hover)
-  - Text: `#ffffff` primary, `#94a3b8` muted secondary
-  - Status Indicators: Emerald `#10b981` (paid), Amber `#f59e0b` (pending/local mode), Rose `#ef4444` (overdue)
-- **Key Frontend Modules (`client/src/`):**
-  - `Header.tsx`: Displays brand, active Engine Mode badge (`Gemini 2.5 Flash` vs `Local Smart-Parser Mode`), and Language selector (`EN | HI | ML | TA`).
-  - `VoiceConsole.tsx`:
-    - Large pulsing mic button with Web Speech API integration (`SpeechRecognition` / `webkitSpeechRecognition`).
-    - Wispr Flow text dictation input box (manual typing / dictation fallback).
-    - Quick-test voice phrase chips (one-click simulation for evaluators).
-  - `CorrectionBanner.tsx`:
-    - Shows real-time visual diff when a correction is spoken (e.g., strike-through `₹430` $\to$ highlighted `₹340`).
-  - `LedgerTable.tsx`: Filterable customer list, search by name/phone, balance badges, and "Send Reminder" button.
-  - `KhataContext.tsx`: Manages active ledger state, active transaction, and undo history.
-  - `ManualEntryModal.tsx`: Keyboard modal for manual ledger entries.
+### Phase 3: React + Vite + Tailwind Obsidian Frontend (`client/`) — Completed (`2ae10da`)
+- **Theme Palette:** Deep obsidian (`#0c1515`), panels (`#122020` / `#1a3030`), neon cyan accents (`#00edfe` / `#00b8c4`), status badges (emerald, amber, rose).
+- **Implemented Modules (`client/src/`):**
+  - `components/Header.tsx`: Brand, active Engine Mode badge (`Gemini 2.5 Flash` vs `Local Smart-Parser Mode`), and Language selector (`EN | HI | ML | TA`).
+  - `components/VoiceConsole.tsx`: Pulsing mic button (`useSpeechRecognition.ts`), Wispr Flow text dictation input box, and quick-test voice phrase chips.
+  - `components/CorrectionBanner.tsx`: Real-time visual diff when a correction is spoken.
+  - `components/LedgerTable.tsx`: Filterable customer list, search by name/phone, balance badges, and reminder actions.
+  - `context/KhataContext.tsx`: Active ledger state, active transaction, and undo history.
+  - `components/ManualEntryModal.tsx`: Keyboard modal for manual ledger entries.
 
-### Phase 4: Audio Read-Back & WhatsApp Recovery
-- `useTextToSpeech.ts`: Browser `window.speechSynthesis` wrapper with language accent binding (`hi-IN`, `ta-IN`, `ml-IN`, `en-IN`).
-- `SummaryModal.tsx`: Displays daily credit vs. cash collection card with an interactive "Read Summary Aloud" voice playback button.
-- `ReminderModal.tsx`: WhatsApp message preview with copy button and 1-click `https://wa.me/...` launcher.
+### Phase 4: Audio Read-Back & WhatsApp Recovery — Completed (`2ae10da`)
+- `hooks/useTextToSpeech.ts`: Browser `window.speechSynthesis` wrapper with language accent binding (`hi-IN`, `ta-IN`, `ml-IN`, `en-IN`).
+- `components/SummaryModal.tsx`: Daily credit vs. cash collection card with "Read Summary Aloud" playback.
+- `components/ReminderModal.tsx`: WhatsApp message preview with copy button and 1-click `https://wa.me/...` launcher.
 
-### Phase 5: Docker Packaging & Fresh-Clone Verification
-- `Dockerfile`: Multi-stage build (Node 22 building Vite frontend $\to$ copied into Express server static path).
-- `docker-compose.yml`: Binds strictly `3000:3000`.
-- Verify zero-key boot on fresh clone without `.env`.
+### Phase 5: Docker Packaging & Verification — Completed
+- `Dockerfile`: Multi-stage build (Node 22 Alpine building Vite frontend $\to$ copied into Express server `client/dist`).
+- `docker-compose.yml`: Binds strictly `3000:3000`, passes optional `GEMINI_API_KEY`, and persists `data/` via `khatabol_data` volume.
+- `.dockerignore`: Excludes `node_modules`, `dist`, `.env`, `data/khata.json`, `.git`, and logs.
+- Fixed incomplete `@esbuild/*` optional entries in `client/package-lock.json` for clean `npm install` / `npm ci` builds.
 
 ---
 
